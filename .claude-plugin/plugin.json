@@ -1,0 +1,8 @@
+{
+  "name": "wa-ledger",
+  "version": "0.1.0",
+  "description": "Turn WhatsApp chat exports from small sellers into a checked order ledger: who owes what, who is waiting for a reply, what to make each day, and ready-to-send follow-ups in Bahasa Indonesia. Every number is linked to its message and recomputed.",
+  "author": { "name": "wa-ledger contributors" },
+  "license": "MIT",
+  "keywords": ["whatsapp", "umkm", "indonesia", "ledger", "invoicing", "small-business", "bahasa-indonesia"]
+}

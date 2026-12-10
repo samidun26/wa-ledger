@@ -1,0 +1,17 @@
+{
+  "name": "wa-ledger",
+  "owner": {
+    "name": "wa-ledger contributors"
+  },
+  "plugins": [
+    {
+      "name": "wa-ledger",
+      "source": "./",
+      "description": "WhatsApp chat exports → checked order ledger + Bahasa follow-ups for small sellers."
+    }
+  ],
+  "metadata": {
+    "description": "wa-ledger: turn WhatsApp chat exports into a checked order ledger for small sellers.",
+    "version": "0.1.0"
+  }
+}

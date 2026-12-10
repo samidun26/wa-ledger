@@ -1,0 +1,215 @@
+{
+  "schema": "wa-ledger/1",
+  "business": {
+    "name": "Dapur Bu Sari",
+    "currency": "IDR",
+    "as_of": "2026-12-10T06:45",
+    "capacity": [
+      { "date": "2026-12-12", "limit": 15, "unit": "toples", "evidence": ["m0032"] }
+    ]
+  },
+  "catalog": [
+    { "name": "Nastar 500gr", "price": 125000, "unit": "toples", "evidence": ["m0032", "m0053"] },
+    { "name": "Kastengel 500gr", "price": 135000, "unit": "toples", "evidence": ["m0032", "m0053"] },
+    { "name": "Putri salju 500gr", "price": 110000, "unit": "toples", "evidence": ["m0032", "m0053"] },
+    { "name": "Bolu pandan", "price": 85000, "unit": "loyang", "evidence": ["m0014"] },
+    { "name": "Hampers Natal (3 toples + kartu)", "price": 250000, "unit": "paket", "evidence": ["m0003"] }
+  ],
+  "orders": [
+    {
+      "id": "ORD-01", "chat": "PO Natal Dapur Bu Sari", "customer": "Tante Lies", "ordered_at": "2026-12-01T08:20",
+      "items": [
+        { "name": "Nastar 500gr", "qty": 2, "unit": "toples", "unit_price": 125000, "evidence": ["m0033"] },
+        { "name": "Kastengel 500gr", "qty": 1, "unit": "toples", "unit_price": 135000, "evidence": ["m0033"] }
+      ],
+      "payments": [
+        { "amount": 385000, "at": "2026-12-02T07:30", "method": "transfer", "proof": true, "confirmed_by_seller": true, "evidence": ["m0041", "m0042", "m0043"] }
+      ],
+      "status": "paid",
+      "fulfillment": { "type": "unknown", "date": "2026-12-12", "address_known": false, "evidence": ["m0032", "m0033"] },
+      "notes": "PO batch 1. Pickup or delivery never stated.",
+      "confidence": "high"
+    },
+    {
+      "id": "ORD-02", "chat": "PO Natal Dapur Bu Sari", "customer": "Yuni", "ordered_at": "2026-12-01T08:31",
+      "items": [
+        { "name": "Putri salju 500gr", "qty": 3, "unit": "toples", "unit_price": 110000, "evidence": ["m0034"] }
+      ],
+      "payments": [],
+      "status": "cancelled",
+      "fulfillment": { "type": "unknown", "date": "2026-12-12", "evidence": ["m0034"] },
+      "notes": "Cancelled 3 Dec (m0044), seller agreed (m0045).",
+      "confidence": "high"
+    },
+    {
+      "id": "ORD-03", "chat": "PO Natal Dapur Bu Sari", "customer": "Bu Wati", "ordered_at": "2026-12-01T09:15",
+      "items": [
+        { "name": "Nastar 500gr", "qty": 4, "unit": "toples", "unit_price": 125000, "evidence": ["m0037"] },
+        { "name": "Kastengel 500gr", "qty": 2, "unit": "toples", "unit_price": 135000, "evidence": ["m0037"] }
+      ],
+      "shipping": { "method": "GoSend", "fee": null, "quoted": [20000, 25000], "evidence": ["m0036", "m0037"] },
+      "payments": [
+        { "amount": 785000, "at": "2026-12-04T19:20", "method": "transfer", "proof": true, "confirmed_by_seller": true, "evidence": ["m0046", "m0047", "m0048"] }
+      ],
+      "status": "paid",
+      "fulfillment": { "type": "delivery", "date": "2026-12-12", "address_known": false, "evidence": ["m0037"] },
+      "notes": "Area: Jatiasih. Paid Rp15.000 above the items, which looks like her guess at ongkir.",
+      "confidence": "medium"
+    },
+    {
+      "id": "ORD-04", "chat": "Rina Kurnia", "customer": "Rina Kurnia", "ordered_at": "2026-12-01T09:31",
+      "items": [
+        { "name": "Nastar 500gr", "qty": 2, "unit": "toples", "unit_price": 125000, "evidence": ["m0056", "m0058"] },
+        { "name": "Kastengel 500gr", "qty": 1, "unit": "toples", "unit_price": 135000, "evidence": ["m0056", "m0058"] }
+      ],
+      "shipping": { "method": "GoSend", "fee": 25000, "evidence": ["m0058"] },
+      "total": 410000, "total_evidence": ["m0058"],
+      "payments": [
+        { "amount": 410000, "at": "2026-12-01T10:05", "method": "transfer BCA", "proof": true, "confirmed_by_seller": true, "evidence": ["m0059", "m0060", "m0061"] }
+      ],
+      "status": "paid",
+      "fulfillment": { "type": "delivery", "date": "2026-12-12", "address_known": true, "evidence": ["m0057", "m0061", "m0062"] },
+      "notes": "Deliver Saturday around midday; landmark: masjid.",
+      "confidence": "high"
+    },
+    {
+      "id": "ORD-05", "chat": "PO Natal Dapur Bu Sari", "customer": "Ko Andre", "ordered_at": "2026-12-01T11:52",
+      "items": [
+        { "name": "Kastengel 500gr", "qty": 3, "unit": "toples", "unit_price": 135000, "evidence": ["m0040"] },
+        { "name": "Nastar 500gr", "qty": 2, "unit": "toples", "unit_price": 125000, "evidence": ["m0040"] }
+      ],
+      "shipping": { "method": "delivery", "fee": null, "evidence": ["m0050"] },
+      "payments": [],
+      "status": "unpaid",
+      "fulfillment": { "type": "delivery", "date": "2026-12-12", "address_known": false, "evidence": ["m0040", "m0050"] },
+      "notes": "Missed the 9 Dec payment deadline (m0049). Asking shipping to Kalimalang.",
+      "confidence": "high"
+    },
+    {
+      "id": "ORD-06", "chat": "Mbak Dewi", "customer": "Mbak Dewi", "ordered_at": "2026-12-02T13:05",
+      "items": [
+        { "name": "Nastar 500gr", "qty": 3, "unit": "toples", "unit_price": 125000, "evidence": ["m0020", "m0021"] },
+        { "name": "Putri salju 500gr", "qty": 1, "unit": "toples", "unit_price": 110000, "evidence": ["m0026", "m0021"] }
+      ],
+      "shipping": { "method": "GoSend", "fee": 20000, "evidence": ["m0023"] },
+      "adjustments": [
+        { "label": "Bonus small jar of kastengel (make-good for broken cookies)", "amount": 0, "evidence": ["m0024", "m0025"] }
+      ],
+      "total": 505000, "total_evidence": ["m0027"],
+      "payments": [
+        { "amount": 505000, "at": "2026-12-09T21:14", "method": "transfer", "proof": true, "confirmed_by_seller": false, "evidence": ["m0028", "m0029"] }
+      ],
+      "status": "claimed",
+      "fulfillment": { "type": "delivery", "date": "2026-12-19", "address_known": false, "evidence": ["m0020", "m0022"] },
+      "notes": "Putri salju reduced from 2 to 1 on 6 Dec. Area: Galaxy.",
+      "confidence": "high"
+    },
+    {
+      "id": "ORD-07", "chat": "Pak Hendra", "customer": "Pak Hendra", "ordered_at": "2026-12-03T10:25",
+      "items": [
+        { "name": "Hampers Natal (3 toples + kartu)", "qty": 10, "unit": "paket", "unit_price": 250000, "evidence": ["m0004", "m0005"] }
+      ],
+      "shipping": { "method": "seller delivers", "fee": 0, "evidence": ["m0005"] },
+      "total": 2500000, "total_evidence": ["m0005"],
+      "payments": [
+        { "amount": 1250000, "at": "2026-12-03T14:03", "method": "transfer BCA (DP 50%)", "proof": true, "confirmed_by_seller": true, "evidence": ["m0007", "m0008", "m0009"] }
+      ],
+      "status": "partial",
+      "fulfillment": { "type": "delivery", "date": "2026-12-18", "address_known": false, "evidence": ["m0004", "m0005"] },
+      "notes": "PT Sinar Logistik. Balance due by 17 Dec (m0009). Card text: \"Selamat Natal & Tahun Baru 2027 - PT Sinar Logistik\" (m0010).",
+      "confidence": "high"
+    },
+    {
+      "id": "ORD-08", "chat": "+62 812-0000-4417", "customer": "+62 812-0000-4417", "ordered_at": "2026-12-05T19:58",
+      "items": [
+        { "name": "Bolu pandan", "qty": 1, "unit": "loyang", "unit_price": 85000, "evidence": ["m0014", "m0015"] },
+        { "name": "Nastar 500gr", "qty": 1, "unit": "toples", "unit_price": 125000, "evidence": ["m0015", "m0016"] }
+      ],
+      "shipping": { "method": "pickup", "fee": 0, "evidence": ["m0015", "m0016"] },
+      "total": 210000, "total_evidence": ["m0016"],
+      "payments": [],
+      "status": "unpaid",
+      "fulfillment": { "type": "pickup", "date": "2026-12-12", "evidence": ["m0015", "m0016"] },
+      "notes": "Unsaved contact. Promised to transfer 5 Dec (m0017), reminded 6 Dec (m0018), \"nanti ya\" (m0019). Pay-on-pickup was offered.",
+      "confidence": "high"
+    }
+  ],
+  "followups": [
+    {
+      "chat": "PO Natal Dapur Bu Sari", "customer": "Ko Andre", "order_id": "ORD-05",
+      "reason": "answer_question", "priority": "high",
+      "why": "Asked about shipping this morning with no reply. Also unpaid (Rp655.000) and past the 9 Dec deadline; batch 1 ships in 2 days.",
+      "draft": "Halo Ko Andre 🙏 Ongkir ke Kalimalang saya cekkan dulu di GoSend ya ko, nanti saya kabari pastinya. Untuk PO batch 1 (kastengel 3 + nastar 2) totalnya Rp655.000, boleh dilunasi hari ini ya ko soalnya Sabtu 12 Des sudah mulai kirim. Transfer ke BCA a/n Sari Wulandari. Sekalian boleh minta alamat lengkapnya? Makasih ko 😊",
+      "evidence": ["m0040", "m0049", "m0050"]
+    },
+    {
+      "chat": "Mbak Dewi", "customer": "Mbak Dewi", "order_id": "ORD-06",
+      "reason": "verify_payment", "priority": "high",
+      "why": "Sent a transfer screenshot last night and is waiting. Check BCA first; send this only once Rp505.000 is really in.",
+      "draft": "Halo kak Dewi, transferan Rp505.000 sudah masuk ya kak, makasih banyak 🙏 Pesanan nastar 3 + putri salju 1 + bonus kastengel kecil dikirim Sabtu 19 Des ke Galaxy. Boleh minta alamat lengkap + patokannya kak? 😊",
+      "evidence": ["m0027", "m0028", "m0029"]
+    },
+    {
+      "chat": "+62 812-0000-4417", "customer": "+62 812-0000-4417", "order_id": "ORD-08",
+      "reason": "unpaid", "priority": "high",
+      "why": "Rp210.000 promised on 5 Dec, still unpaid after one reminder. Pickup is Saturday 12 Dec.",
+      "draft": "Halo kak 😊 mau konfirmasi pesanan bolu pandan 1 + nastar 1 (Rp210.000) untuk diambil Sabtu 12 Des ya. Kalau lebih praktis, bisa bayar pas ambil juga kok kak. Mau ambil jam berapa kira-kira? 🙏",
+      "evidence": ["m0016", "m0017", "m0018", "m0019"]
+    },
+    {
+      "chat": "PO Natal Dapur Bu Sari", "customer": "Bu Wati", "order_id": "ORD-03",
+      "reason": "confirm_details", "priority": "medium",
+      "why": "Paid Rp785.000 for Rp770.000 of cookies, so ongkir was never agreed (quoted Rp20–25rb). Address also missing.",
+      "draft": "Bu Wati, transferan Rp785.000 sudah saya terima ya bu 🙏 Untuk pengiriman Sabtu 12 Des ke Jatiasih, boleh minta alamat lengkap + patokannya? Ongkir GoSend nanti saya infokan pas order kurir ya bu, kalau beda dari 15rb saya kabari 😊",
+      "evidence": ["m0036", "m0037", "m0046"]
+    },
+    {
+      "chat": "Pak Hendra", "customer": "Pak Hendra", "order_id": "ORD-07",
+      "reason": "balance_due", "priority": "medium",
+      "why": "Rp1.250.000 balance due 17 Dec; delivery 18 Dec to an office address not yet shared.",
+      "draft": "Selamat siang Pak Hendra 🙏 Hampers 10 paket untuk tanggal 18 Des sedang kami siapkan, kartu ucapan sudah sesuai permintaan. Boleh dibantu alamat kantor lengkap + nama penerimanya pak? Untuk pelunasan Rp1.250.000 paling lambat 17 Des ya pak. Terima kasih 🙏",
+      "evidence": ["m0005", "m0009", "m0010"]
+    },
+    {
+      "chat": "PO Natal Dapur Bu Sari", "customer": "Tante Lies", "order_id": "ORD-01",
+      "reason": "confirm_details", "priority": "low",
+      "why": "Paid, but never said whether she picks up or wants delivery on 12 Dec.",
+      "draft": "Tante Lies, nastar 2 + kastengel 1 batch 1 siap Sabtu 12 Des ya 🙏 Mau diambil atau dikirim tan? Kalau dikirim boleh share alamatnya 😊",
+      "evidence": ["m0033", "m0043"]
+    }
+  ],
+  "issues": [
+    {
+      "type": "capacity",
+      "detail": "Saturday 12 Dec is booked for 18 jars (toples) against the 15 announced in the PO. Bake 3 extra, or offer one batch-1 order a move to 19 Dec.",
+      "evidence": ["m0032", "m0033", "m0037", "m0040", "m0056", "m0015"]
+    },
+    {
+      "type": "amount_mismatch",
+      "detail": "Bu Wati paid Rp785.000; her cookies are Rp770.000 and shipping was only quoted as Rp20–25rb. Rp15.000 is either her ongkir guess or an overpayment.",
+      "evidence": ["m0036", "m0037", "m0046"]
+    },
+    {
+      "type": "complaint",
+      "detail": "Mbak Dewi received broken kastengel last time; a bonus small jar was promised with her 19 Dec order. Pack it, and pack fragile cookies better.",
+      "evidence": ["m0024", "m0025"]
+    }
+  ],
+  "quick_replies": [
+    {
+      "shortcut": "/ongkir",
+      "text": "Ongkir pakai GoSend/GrabExpress sesuai jarak ya kak, area Bekasi biasanya Rp15–25rb. Kirim alamat lengkap + patokan, nanti saya cekkan ongkir pastinya 😊",
+      "based_on": ["m0022", "m0035", "m0050", "m0054"]
+    },
+    {
+      "shortcut": "/harga",
+      "text": "Halo kak 😊 Price list Dapur Bu Sari:\n• Nastar 500gr — Rp125.000\n• Kastengel 500gr — Rp135.000\n• Putri salju 500gr — Rp110.000\n• Bolu pandan 1 loyang — Rp85.000\n• Hampers Natal 3 toples + kartu — Rp250.000",
+      "based_on": ["m0052", "m0013", "m0032", "m0003"]
+    },
+    {
+      "shortcut": "/bayar",
+      "text": "Pembayaran bisa transfer ke BCA a/n Sari Wulandari ya kak. Setelah transfer mohon kirim bukti tf di sini, nanti saya konfirmasi kalau sudah masuk 🙏",
+      "based_on": ["m0006", "m0058"]
+    }
+  ]
+}

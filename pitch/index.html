@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wa-ledger</title>
+<meta name="claude:search" content="Pitch page for wa-ledger, a Claude Code plugin that turns WhatsApp chat exports from small Indonesian sellers into a checked order ledger with drafted follow-up messages. Opens with a live demo: a WhatsApp chat beside the stamped receipt built from it, where tapping a receipt line highlights the messages behind it. Also covers the problem, the parse-read-validate-render pipeline, demo results and install steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident product pitch for developers, grounded in one small seller's week
+   IDEA the carbon-copy buku nota by the till, filled in from the WhatsApp chat beside it
+   PICTURE a live chat-to-receipt demo: tap a receipt line, its source messages light up
+   COLOUR carbon blue band, paper white, stamp red/amber/green, WhatsApp bubble green
+   TYPE Archivo throughout, 800–900 for titles and figures
+   LAYOUT blue hero with title over the chat+receipt pair; bands below; phone stacks chat, then receipt */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0f121b);--paper:light-dark(#fff,#171b27);--ink:light-dark(#141823,#e8eaf2);
+--mute:light-dark(#596070,#a3a9b9);--rule:light-dark(#dfe3ee,#2b3144);--blue:light-dark(#2340c9,#93a6ff);--band:#1d33a8;--band2:#16288a;
+--red:light-dark(#c8102e,#ff6b81);--amber:light-dark(#a45a00,#ffb547);--green:light-dark(#0b7a4b,#4fd69c);--bubble:light-dark(#dcf8c6,#1f3b2c);--wall:light-dark(#efe7dd,#0b141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--blue)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
+nav b{font-size:20px;font-weight:900;letter-spacing:-.01em}
+nav a{color:#fff;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--band);color:#fff;padding-bottom:0}
+h1{font-size:clamp(36px,5.6vw,58px);line-height:1.04;letter-spacing:-.025em;margin:0;font-weight:900;text-wrap:balance;max-width:16ch}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
+.intro p{margin:0;font-size:18px;opacity:.92;max-width:52ch}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,48px);align-items:start;position:relative;top:clamp(24px,3vw,40px)}
+.phone{background:var(--wall);border-radius:22px 22px 0 0;border:8px solid #0d1530;border-bottom:0;overflow:hidden;color:var(--ink)}
+.ph-top{background:#0d5d4a;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.ph-top i{width:36px;height:36px;border-radius:50%;background:#e9c46a;display:grid;place-items:center;font-style:normal;font-weight:800;color:#5a3d00}
+.ph-top b{display:block;font-size:16px}.ph-top small{font-size:13px;opacity:.85}
+.chat{height:460px;overflow:auto;padding:14px 12px 20px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.msg{max-width:84%;background:var(--paper);border-radius:2px 12px 12px 12px;padding:7px 10px 5px;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.08);transition:box-shadow .2s,transform .2s}
+.msg.me{align-self:flex-end;background:var(--bubble);border-radius:12px 2px 12px 12px}
+.msg small{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:2px}
+.msg.img{font-style:italic;color:var(--mute)}
+.msg.hl{box-shadow:0 0 0 3px var(--blue);transform:scale(1.015)}
+.day{align-self:center;font-size:13px;background:var(--paper);color:var(--mute);border-radius:8px;padding:2px 10px;margin:6px 0}
+.receipt{background:var(--paper);color:var(--ink);border-radius:6px 6px 0 0;padding:22px 20px 26px;position:relative;
+background-image:repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);background-position:0 92px;box-shadow:0 -1px 0 var(--rule)}
+.receipt .no{font-size:13px;color:var(--mute);font-weight:600}
+.receipt h2{font-size:24px;margin:2px 0 4px}
+.receipt .meta{font-size:14px;color:var(--mute);margin:0 0 12px}
+.ln{display:flex;justify-content:space-between;gap:12px;width:100%;font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:6px 8px;margin:0 -8px;width:calc(100% + 16px);text-align:left;cursor:pointer;min-height:36px;align-items:center}
+.ln b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ln:hover,.ln:focus-visible,.ln.on{background:color-mix(in srgb,var(--blue) 12%,transparent);outline:none}
+.ln.tot{border-top:2px solid var(--ink);border-radius:0;margin-top:6px;font-weight:800}
+.ln s{color:var(--mute)}
+.stamp{position:absolute;top:20px;right:18px;transform:rotate(-8deg);border:3px solid var(--amber);color:var(--amber);border-radius:6px;padding:2px 10px;font-weight:900;font-size:17px;letter-spacing:.04em;background:var(--paper)}
+.hint{font-size:14px;color:var(--mute);margin:14px 0 0;display:flex;gap:8px;align-items:center}
+.hint::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
+.why{background:color-mix(in srgb,var(--blue) 8%,var(--paper));border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:10px 12px;margin-top:14px;font-size:15px;min-height:66px}
+.after{padding-top:clamp(64px,7vw,96px)}
+h2.t{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;max-width:22ch;text-wrap:balance}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 28px;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cols h3{margin:0 0 6px;font-size:19px}
+.cols p{margin:0;color:var(--mute)}
+.cols .src{font-size:14px;margin-top:8px}
+.big{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1;margin-bottom:10px;color:var(--red);font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px}
+.st{position:relative;padding:18px 22px 20px 18px;border-top:6px solid var(--blue);background:var(--paper);border-right:1px solid var(--rule)}
+.st:last-child{border-right:0}
+.st.ai{border-top-color:var(--green)}
+.st .k{font-size:13px;font-weight:700;color:var(--blue)}
+.st.ai .k{color:var(--green)}
+.st h3{margin:4px 0 6px;font-size:19px}
+.st p{margin:0;font-size:15px;color:var(--mute)}
+.st code{font-size:14px;color:var(--ink)}
+.st::after{content:"";position:absolute;right:-9px;top:34px;width:16px;height:16px;background:var(--paper);border-top:1px solid var(--rule);border-right:1px solid var(--rule);transform:rotate(45deg);z-index:1}
+.st:last-child::after{display:none}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:22px;height:6px;margin-right:8px;vertical-align:middle;background:var(--blue)}
+.legend span.ai::before{background:var(--green)}
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fig{font-size:clamp(40px,6vw,64px);font-weight:900;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:18px;border-radius:5px;overflow:hidden;margin:16px 0 10px}
+.bar span{display:block}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px;color:var(--mute)}
+.keys b{display:block;font-size:20px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.keys div{border-top:3px solid;padding-top:6px}
+.finds{list-style:none;padding:0;margin:24px 0 0}
+.finds li{padding:12px 0;border-top:1px solid var(--rule)}
+.finds b{display:block}
+.shot{display:block;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--paper);text-decoration:none;color:inherit}
+.shot img{display:block;width:100%;height:auto}
+.shot span{display:flex;justify-content:space-between;padding:12px 16px;font-weight:700;color:var(--blue)}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.rules{margin:0;padding:0;list-style:none}
+.rules li{padding:12px 0;border-top:1px solid var(--rule)}
+.rules b{display:block;font-size:17px}
+.rules span{color:var(--mute)}
+pre{overflow-x:auto;background:#0e1430;color:#dfe5ff;border-radius:12px;padding:18px;font:14px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;margin:0}
+pre .w{color:#ffc56b}pre .e{color:#ff8a9c}pre .d{color:#8fa3ff}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.code{position:relative}
+.code button{position:absolute;top:10px;right:10px;font:inherit;font-size:14px;font-weight:700;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #3a4680;background:#1a2350;color:#fff;cursor:pointer}
+.code button:focus-visible{outline:3px solid #8fa3ff;outline-offset:2px}
+.code pre{padding-top:52px}
+.cap{font-size:15px;color:var(--mute);margin:10px 0 0}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+@media(max-width:860px){.intro,.res,.trust,.inst{grid-template-columns:minmax(0,1fr)}.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(2)::after{display:none}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.demo{grid-template-columns:minmax(0,1fr)}.chat{height:380px}.receipt{border-radius:6px}.pipe{grid-template-columns:minmax(0,1fr)}.st{border-right:0}.st::after{display:none}.stamp{font-size:15px}.receipt h2{padding-right:120px}}
+@media(prefers-reduced-motion:reduce){.chat{scroll-behavior:auto}.msg{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<nav><b>wa-ledger</b><a href="#install">Install the plugin</a></nav>
+<div class="intro">
+<h1>WhatsApp chats in, a checked order ledger out</h1>
+<p>A Claude Code plugin for the small sellers who run their whole business in WhatsApp. It finds who owes money, who is waiting for a reply and what to bake on Saturday. Every number links back to the message it came from.</p>
+</div>
+<div class="demo">
+<div class="phone" aria-label="Sample WhatsApp chat">
+<div class="ph-top"><i>D</i><div><b>Mbak Dewi</b><small>Sample chat · fictional</small></div></div>
+<div class="chat" id="chat"></div>
+</div>
+<div class="receipt">
+<div class="stamp">CEK MUTASI</div>
+<div class="no">ORD-06 · from the chat on the left</div>
+<h2>Mbak Dewi</h2>
+<p class="meta">Ready by Sat 19 Dec · delivery to Galaxy</p>
+<div id="lines"></div>
+<p class="hint">Tap a line to light up the messages behind it.</p>
+<div class="why" id="why" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band after">
+<div class="wrap">
+<h2 class="t">The shop is the chat, and the chat forgets</h2>
+<p class="lead">In Indonesia, a home bakery or a reseller takes orders, quotes prices, confirms transfers and handles complaints in WhatsApp threads. Nothing adds up the totals.</p>
+<div class="cols">
+<div><div class="big">by hand</div><h3>Every reply, one at a time</h3><p>Most UMKM still answer chats manually; buyers drift off when replies are slow, and admins lose track of which chats were answered.</p><p class="src"><a href="https://komunitech.com/blog/whatsapp/cara-mulai-bisnis-jasa-automation-whatsapp-panduan-buat-pemula-2026/">komunitech</a> · <a href="https://smsmasking.id/en/blog/auto-cara-umkm-indonesia-naik-omzet-dengan-ai-dan-whatsapp">smsmasking.id</a></p></div>
+<div><div class="big">the gap</div><h3>Free is too thin, paid is too big</h3><p>The free WhatsApp Business app has only basic automation. The official API needs a paid provider and is sized for enterprises.</p><p class="src"><a href="https://panduanusaha.id/artikel/tools-otomasi-whatsapp-business-umkm">panduanusaha.id</a> · <a href="https://bossbot.uk/blog/manychat-alternativa-id">bossbot</a></p></div>
+<div><div class="big">ban risk</div><h3>Bots can cost you the number</h3><p>Unofficial integrations and unconsented broadcasts get numbers blocked, and UU PDP (the data-protection law) applies to every customer's details.</p><p class="src"><a href="https://buildwithangga.com/tips/openclaw-untuk-umkm-ai-assistant-via-whatsapp-tanpa-perlu-coding">buildwithangga</a> · <a href="https://bossbot.uk/blog/manychat-alternativa-id">bossbot</a></p></div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2 class="t">Claude reads the chats. Scripts own the money.</h2>
+<p class="lead">wa-ledger never connects to WhatsApp. The seller exports chats the normal way; everything else runs on their computer.</p>
+<div class="pipe">
+<div class="st"><div class="k">1 · deterministic</div><h3>Parse</h3><p><code>wa_parse.py</code> reads Android and iOS exports in any locale, gives every message an id, reads “125rb” and “1,5jt”, and masks phone and account numbers.</p></div>
+<div class="st ai"><div class="k">2 · Claude</div><h3>Read</h3><p>Follows quantity changes, PO groups and cancellations, and writes <code>ledger.json</code>, where every price and payment cites message ids.</p></div>
+<div class="st"><div class="k">3 · deterministic</div><h3>Validate</h3><p><code>validate.py</code> recomputes totals, balances and statuses, counts bookings against capacity, and rejects evidence that does not exist.</p></div>
+<div class="st"><div class="k">4 · deterministic</div><h3>Render</h3><p>A report, follow-up drafts in Bahasa with an Open in WhatsApp button, Quick Replies, and a CSV for Sheets.</p></div>
+</div>
+<div class="legend"><span>Plain Python, same answer every time</span><span class="ai">Language understanding</span></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap res">
+<div>
+<h2 class="t">One bakery's December, five chats</h2>
+<p class="lead" style="margin-bottom:18px">Sample data: a fictional home bakery's Christmas pre-orders, exported in three formats.</p>
+<div class="fig">Rp2.620.000</div>
+<div style="color:var(--mute)">not yet in the bank, across 4 open orders</div>
+<div class="bar" role="img" aria-label="Collected Rp2.815.000, claimed Rp505.000, still owed Rp2.115.000"><span style="width:51.8%;background:#2fbf7f"></span><span style="width:9.3%;background:#f0a92a"></span><span style="width:38.9%;background:#e8475f"></span></div>
+<div class="keys"><div style="border-color:#2fbf7f"><b>Rp2.815.000</b>collected</div><div style="border-color:#f0a92a"><b>Rp505.000</b>“udah tf”, check the bank</div><div style="border-color:#e8475f"><b>Rp2.115.000</b>still owed</div></div>
+<ul class="finds">
+<li><b>Saturday is overbooked by 3 jars.</b>18 toples booked against the 15 announced, spread across a group chat and two 1-to-1 chats.</li>
+<li><b>Two customers were left on read.</b>A payment screenshot nobody confirmed, and a shipping question from this morning.</li>
+<li><b>Rp15.000 nobody agreed to.</b>A customer paid above her items because shipping was quoted as a range.</li>
+</ul>
+</div>
+<a class="shot" href="report.html"><img src="report.png" alt="The generated report: money owed, follow-up drafts in WhatsApp bubbles, and buttons to copy or open in WhatsApp" width="1280" height="860"><span>Open the full sample report <span aria-hidden="true">→</span></span></a>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap trust">
+<div>
+<h2 class="t">Built so a wrong number can't hide</h2>
+<ul class="rules">
+<li><b>Cite or omit</b><span>A price with no message behind it stays blank and becomes a question for the seller.</span></li>
+<li><b>Claimed is not paid</b><span>“udah tf ya kak” plus a screenshot is stamped CEK MUTASI (check your bank) until the seller confirms.</span></li>
+<li><b>The latest agreement wins</b><span>“putri saljunya jadi 1 aja” (“make it just 1 putri salju”) changes the order, and the change is recorded.</span></li>
+<li><b>Drafts never invent facts</b><span>If the shipping cost is unknown, the message says the seller will check.</span></li>
+</ul>
+</div>
+<div>
+<p class="cap" style="margin:0 0 10px">Real output: the sample ledger with a status, a price and a message id deliberately falsified.</p>
+<pre><span class="d">$ python3 validate.py workspace/</span>
+Validated 8 orders
+<span class="w">[warning]</span> ORD-06 Mbak Dewi: item 1 (Nastar 500gr): Rp99.000 is
+          not written in its cited messages
+<span class="w">[warning]</span> ORD-06 Mbak Dewi: seller stated Rp505.000 but
+          items + shipping + adjustments = Rp427.000
+<span class="e">[error]</span>   ORD-06 Mbak Dewi: payment 1: cites message ids
+          that do not exist: ['m0099']
+<span class="w">[warning]</span> ORD-06 Mbak Dewi: status 'paid' → 'claimed'
+          from the payments cited
+1 error(s), 6 warning(s)</pre>
+</div>
+</div>
+</section>
+
+<section class="band" id="install" style="padding-top:0">
+<div class="wrap">
+<h2 class="t">Install</h2>
+<p class="lead">Needs Claude Code and python3, nothing else: no API keys, no WhatsApp connection.</p>
+<div class="inst">
+<div><div class="code"><button data-copy="c1">Copy</button><pre id="c1">claude --plugin-dir ./wa-ledger</pre></div><p class="cap">Load it from a local clone.</p></div>
+<div><div class="code"><button data-copy="c2">Copy</button><pre id="c2">/wa-ledger:ledger ~/Downloads/wa-exports --lang id</pre></div><p class="cap">Point it at exported chats (.txt, .zip or a folder). Phone and account numbers are masked by default.</p></div>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">wa-ledger · MIT · A Claude Code plugin: skill, slash command, parser, validator and renderer, with tests. All businesses, people and numbers shown are fictional sample data.</div></footer>
+
+<script>
+{
+const MSG=[
+["d","Wed 2 Dec"],
+["m0020",0,"13:05","Kak aku mau order lagi yaa, nastar 3 toples, putri salju 2. Buat tgl 19 Des"],
+["m0021",1,"13:20","Siap kak Dewi 🥰 nastar 3 x 125rb + putri salju 2 x 110rb = Rp595.000. Mau dikirim atau ambil?"],
+["m0022",0,"13:22","Dikirim aja kak ke Galaxy, ongkirnya?"],
+["m0023",1,"13:30","Ongkir ke Galaxy 20rb kak, jadi total Rp615.000"],
+["m0024",0,"13:31","Btw kak kemarin kastengel yang aku beli ada yang hancur 2-3 biji pas sampe 😢"],
+["m0025",1,"13:45","Aduh maaf banget kak 🙏 nanti aku tambahin bonus 1 toples kecil kastengel di pesanan ini ya"],
+["d","Sun 6 Dec"],
+["m0026",0,"08:10","Kak putri saljunya jadi 1 aja ya, maaf · edited"],
+["m0027",1,"08:30","Oke kak, jadi nastar 3 + putri salju 1 + ongkir 20rb = Rp505.000 ya"],
+["d","Wed 9 Dec"],
+["m0028",0,"21:14","Kak udah aku tf 505rb ya"],
+["m0029",0,"21:14","Photo: transfer screenshot",1]
+];
+const LINES=[
+["3 × Nastar 500gr","Rp375.000",["m0020","m0021"],"Asked for 3 jars on 2 Dec; the seller priced them at 125rb each."],
+["1 × Putri salju 500gr","Rp110.000",["m0026","m0027","m0021"],"First 2 jars, then “jadi 1 aja” on 6 Dec. The latest agreement wins, and the change goes in the notes."],
+["Shipping (GoSend)","Rp20.000",["m0022","m0023"],"Delivery to Galaxy, quoted 20rb by the seller."],
+["Bonus small kastengel","–",["m0024","m0025"],"A make-good for broken cookies last time. Not money, but it must be packed: it shows up under issues."],
+["Total","Rp505.000",["m0027"],"Stated by the seller after the change, and recomputed by validate.py: 375.000 + 110.000 + 20.000."],
+["Paid (confirmed)","Rp0",["m0028","m0029"],"She says she transferred 505rb and sent a screenshot, but the seller hasn't confirmed. So it's CEK MUTASI, not LUNAS, and a thank-you draft waits until the bank shows it."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chat=document.getElementById('chat'),lines=document.getElementById('lines'),why=document.getElementById('why');
+chat.innerHTML=MSG.map(m=>m[0]==='d'?`<div class="day">${esc(m[1])}</div>`:
+ `<div class="msg${m[1]?' me':''}${m[4]?' img':''}" data-id="${m[0]}">${esc(m[3])}<small><span>${m[0]}</span><span>${m[2]}</span></small></div>`).join('');
+lines.innerHTML=LINES.map((l,i)=>`<button class="ln${i===4?' tot':''}" data-i="${i}"><span>${esc(l[0])}</span><b>${esc(l[1])}</b></button>`).join('');
+const show=i=>{
+  const l=LINES[i];
+  lines.querySelectorAll('.ln').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  let first=null;
+  chat.querySelectorAll('.msg').forEach(m=>{const on=l[2].includes(m.dataset.id);m.classList.toggle('hl',on);if(on&&!first)first=m});
+  if(first)chat.scrollTop=first.offsetTop-chat.offsetTop-40;
+  why.textContent=l[3];
+};
+lines.addEventListener('click',e=>{const b=e.target.closest('.ln');if(b)show(+b.dataset.i)});
+lines.addEventListener('focusin',e=>{const b=e.target.closest('.ln');if(b)show(+b.dataset.i)});
+show(1);
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');if(!c)return;
+  const t=document.getElementById(c.dataset.copy).textContent;
+  navigator.clipboard?.writeText(t).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1500)}).catch(()=>{});
+});
+}
+</script>
+</body>
+</html>

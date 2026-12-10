@@ -1,0 +1,543 @@
+{
+  "seller": "Dapur Bu Sari",
+  "waiting_for_reply": [
+    {
+      "chat": "Mbak Dewi",
+      "customer": "Mbak Dewi",
+      "since": "2026-12-09T21:14",
+      "messages": [
+        "m0028",
+        "m0029"
+      ],
+      "last_text": "<Media tidak disertakan>",
+      "tags": [
+        "attachment",
+        "pay_claim"
+      ]
+    },
+    {
+      "chat": "PO Natal Dapur Bu Sari",
+      "customer": "Ko Andre",
+      "since": "2026-12-10T06:45",
+      "messages": [
+        "m0050"
+      ],
+      "last_text": "ongkir ke Kalimalang berapa?",
+      "tags": [
+        "question",
+        "shipping"
+      ]
+    }
+  ],
+  "faq_candidates": [
+    {
+      "topic": "shipping cost / area",
+      "count": 4,
+      "examples": [
+        "m0022",
+        "m0035",
+        "m0050",
+        "m0054"
+      ]
+    }
+  ],
+  "chats": [
+    {
+      "chat": "Pak Hendra",
+      "participants": [
+        "Dapur Bu Sari",
+        "Pak Hendra"
+      ],
+      "first": "2026-12-03T10:15",
+      "last": "2026-12-08T16:45",
+      "messages": 11,
+      "money_mentions": [
+        {
+          "id": "m0003",
+          "by_seller": true,
+          "value": 250000,
+          "raw": "Rp 250.000",
+          "confidence": "high"
+        },
+        {
+          "id": "m0005",
+          "by_seller": true,
+          "value": 250000,
+          "raw": "250.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0005",
+          "by_seller": true,
+          "value": 2500000,
+          "raw": "Rp 2.500.000",
+          "confidence": "high"
+        },
+        {
+          "id": "m0005",
+          "by_seller": true,
+          "value": 1250000,
+          "raw": "Rp 1.250.000",
+          "confidence": "high"
+        },
+        {
+          "id": "m0008",
+          "by_seller": false,
+          "value": 1250000,
+          "raw": "1.250.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0009",
+          "by_seller": true,
+          "value": 1250000,
+          "raw": "Rp 1.250.000",
+          "confidence": "high"
+        }
+      ],
+      "tags": {
+        "order": [
+          "m0002",
+          "m0004"
+        ],
+        "question": [
+          "m0004",
+          "m0005"
+        ],
+        "date_ref": [
+          "m0004",
+          "m0009"
+        ],
+        "pay_request": [
+          "m0005",
+          "m0006"
+        ],
+        "shipping": [
+          "m0005"
+        ],
+        "attachment": [
+          "m0007"
+        ],
+        "pay_claim": [
+          "m0008"
+        ],
+        "paid_confirm": [
+          "m0009"
+        ]
+      }
+    },
+    {
+      "chat": "+62 812-0000-4417",
+      "participants": [
+        "+62 812-0000-4417",
+        "Dapur Bu Sari"
+      ],
+      "first": "2026-12-05T19:42",
+      "last": "2026-12-06T09:40",
+      "messages": 8,
+      "money_mentions": [
+        {
+          "id": "m0014",
+          "by_seller": true,
+          "value": 85000,
+          "raw": "85rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0016",
+          "by_seller": true,
+          "value": 85000,
+          "raw": "85.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0016",
+          "by_seller": true,
+          "value": 125000,
+          "raw": "125.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0016",
+          "by_seller": true,
+          "value": 210000,
+          "raw": "Rp210.000",
+          "confidence": "high"
+        }
+      ],
+      "tags": {
+        "question": [
+          "m0013",
+          "m0015",
+          "m0016"
+        ],
+        "order": [
+          "m0015",
+          "m0018"
+        ],
+        "shipping": [
+          "m0015"
+        ],
+        "date_ref": [
+          "m0015",
+          "m0016"
+        ],
+        "pay_request": [
+          "m0016"
+        ],
+        "pay_claim": [
+          "m0017"
+        ]
+      }
+    },
+    {
+      "chat": "Mbak Dewi",
+      "participants": [
+        "Dapur Bu Sari",
+        "Mbak Dewi"
+      ],
+      "first": "2026-12-02T13:05",
+      "last": "2026-12-09T21:14",
+      "messages": 10,
+      "money_mentions": [
+        {
+          "id": "m0021",
+          "by_seller": true,
+          "value": 125000,
+          "raw": "125rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0021",
+          "by_seller": true,
+          "value": 110000,
+          "raw": "110rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0021",
+          "by_seller": true,
+          "value": 595000,
+          "raw": "Rp595.000",
+          "confidence": "high"
+        },
+        {
+          "id": "m0023",
+          "by_seller": true,
+          "value": 20000,
+          "raw": "20rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0023",
+          "by_seller": true,
+          "value": 615000,
+          "raw": "Rp615.000",
+          "confidence": "high"
+        },
+        {
+          "id": "m0027",
+          "by_seller": true,
+          "value": 20000,
+          "raw": "20rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0027",
+          "by_seller": true,
+          "value": 505000,
+          "raw": "Rp505.000",
+          "confidence": "high"
+        },
+        {
+          "id": "m0028",
+          "by_seller": false,
+          "value": 505000,
+          "raw": "505rb",
+          "confidence": "high"
+        }
+      ],
+      "tags": {
+        "order": [
+          "m0020",
+          "m0025"
+        ],
+        "date_ref": [
+          "m0020"
+        ],
+        "shipping": [
+          "m0021",
+          "m0022",
+          "m0023",
+          "m0027"
+        ],
+        "question": [
+          "m0021",
+          "m0022"
+        ],
+        "complaint": [
+          "m0024"
+        ],
+        "pay_claim": [
+          "m0028"
+        ],
+        "attachment": [
+          "m0029"
+        ]
+      }
+    },
+    {
+      "chat": "PO Natal Dapur Bu Sari",
+      "participants": [
+        "Bu Wati",
+        "Dapur Bu Sari",
+        "Ko Andre",
+        "Tante Lies",
+        "Yuni"
+      ],
+      "first": "2026-12-01T08:00",
+      "last": "2026-12-10T06:45",
+      "messages": 21,
+      "money_mentions": [
+        {
+          "id": "m0032",
+          "by_seller": true,
+          "value": 125000,
+          "raw": "125rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0032",
+          "by_seller": true,
+          "value": 135000,
+          "raw": "135rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0032",
+          "by_seller": true,
+          "value": 110000,
+          "raw": "110rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0036",
+          "by_seller": true,
+          "value": 25000,
+          "raw": "25rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0041",
+          "by_seller": false,
+          "value": 385000,
+          "raw": "385rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0046",
+          "by_seller": false,
+          "value": 785000,
+          "raw": "785rb",
+          "confidence": "high"
+        }
+      ],
+      "tags": {
+        "order": [
+          "m0032",
+          "m0033",
+          "m0034",
+          "m0037",
+          "m0038",
+          "m0040"
+        ],
+        "date_ref": [
+          "m0032",
+          "m0049"
+        ],
+        "capacity": [
+          "m0032"
+        ],
+        "shipping": [
+          "m0035",
+          "m0036",
+          "m0037",
+          "m0050"
+        ],
+        "question": [
+          "m0035",
+          "m0038",
+          "m0050"
+        ],
+        "pay_claim": [
+          "m0041",
+          "m0046"
+        ],
+        "attachment": [
+          "m0042",
+          "m0047"
+        ],
+        "paid_confirm": [
+          "m0043",
+          "m0048"
+        ],
+        "cancel": [
+          "m0044"
+        ],
+        "pay_request": [
+          "m0049"
+        ]
+      }
+    },
+    {
+      "chat": "Rina Kurnia",
+      "participants": [
+        "Dapur Bu Sari",
+        "Rina Kurnia"
+      ],
+      "first": "2026-12-01T09:12",
+      "last": "2026-12-09T19:10",
+      "messages": 13,
+      "money_mentions": [
+        {
+          "id": "m0053",
+          "by_seller": true,
+          "value": 125000,
+          "raw": "125rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0053",
+          "by_seller": true,
+          "value": 135000,
+          "raw": "135rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0053",
+          "by_seller": true,
+          "value": 110000,
+          "raw": "110rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0055",
+          "by_seller": true,
+          "value": 25000,
+          "raw": "25rb",
+          "confidence": "high"
+        },
+        {
+          "id": "m0058",
+          "by_seller": true,
+          "value": 125000,
+          "raw": "125.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0058",
+          "by_seller": true,
+          "value": 250000,
+          "raw": "250.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0058",
+          "by_seller": true,
+          "value": 135000,
+          "raw": "135.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0058",
+          "by_seller": true,
+          "value": 135000,
+          "raw": "135.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0058",
+          "by_seller": true,
+          "value": 25000,
+          "raw": "25.000",
+          "confidence": "medium"
+        },
+        {
+          "id": "m0058",
+          "by_seller": true,
+          "value": 410000,
+          "raw": "Rp 410.000",
+          "confidence": "high"
+        }
+      ],
+      "tags": {
+        "question": [
+          "m0052",
+          "m0054",
+          "m0057",
+          "m0058"
+        ],
+        "shipping": [
+          "m0054",
+          "m0055",
+          "m0057",
+          "m0058",
+          "m0061"
+        ],
+        "order": [
+          "m0056"
+        ],
+        "date_ref": [
+          "m0057",
+          "m0061"
+        ],
+        "pay_request": [
+          "m0058"
+        ],
+        "pay_claim": [
+          "m0059"
+        ],
+        "attachment": [
+          "m0060"
+        ],
+        "paid_confirm": [
+          "m0061"
+        ]
+      }
+    }
+  ],
+  "seller_reason": "the only sender present in every chat",
+  "redacted": false,
+  "sources": [
+    {
+      "chat": "Pak Hendra",
+      "source": "WhatsApp Chat - Pak Hendra.zip",
+      "date_order": "dmy",
+      "messages": 11
+    },
+    {
+      "chat": "+62 812-0000-4417",
+      "source": "WhatsApp Chat with +62 812-0000-4417.txt",
+      "date_order": "mdy",
+      "messages": 8
+    },
+    {
+      "chat": "Mbak Dewi",
+      "source": "WhatsApp Chat with Mbak Dewi.txt",
+      "date_order": "dmy",
+      "messages": 10
+    },
+    {
+      "chat": "PO Natal Dapur Bu Sari",
+      "source": "WhatsApp Chat with PO Natal Dapur Bu Sari.txt",
+      "date_order": "dmy",
+      "messages": 21
+    },
+    {
+      "chat": "Rina Kurnia",
+      "source": "WhatsApp Chat with Rina Kurnia.txt",
+      "date_order": "dmy",
+      "messages": 13
+    }
+  ]
+}
