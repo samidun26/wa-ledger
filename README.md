@@ -3,7 +3,9 @@
 **Turn a seller's WhatsApp chats into a checked order ledger, with follow-up messages ready to send.**
 A Claude Code plugin for the millions of small businesses (UMKM) that run entirely on WhatsApp.
 
-![The report: money owed, who to message, drafted follow-ups](docs/report-top.png)
+![36-second demo: raw WhatsApp exports in, a checked ledger out, with every number linked to its source messages](docs/demo.gif)
+
+<sub>36-second demo. [Full-quality MP4 (1080p)](docs/demo.mp4)</sub>
 
 ## The problem
 
@@ -35,6 +37,8 @@ and get:
 | Follow-up drafts | In Bahasa, matching each chat's tone (*kak / bu / ko / Bapak*), with **Copy** and **Open in WhatsApp** buttons |
 | `quick-replies.txt` | Answers to the questions customers keep asking, ready for WhatsApp Business → Quick replies |
 | `orders.csv` | Opens in Excel or Google Sheets |
+
+![The report: money owed, who to message, drafted follow-ups](docs/report-top.png)
 
 ## Why you can trust the numbers
 
