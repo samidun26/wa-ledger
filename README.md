@@ -80,11 +80,11 @@ exports (.txt/.zip) ──► wa_parse.py ──► transcript.md + messages.jso
 ## Install
 
 ```bash
-# from a clone
+# from a clone: git clone https://github.com/samidun26/wa-ledger
 claude --plugin-dir /path/to/wa-ledger
 
-# or as a marketplace (after pushing this repo to GitHub)
-/plugin marketplace add <you>/wa-ledger
+# or install from GitHub as a marketplace
+/plugin marketplace add samidun26/wa-ledger
 /plugin install wa-ledger@wa-ledger
 ```
 
